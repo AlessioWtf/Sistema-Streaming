@@ -10,6 +10,7 @@ type Contenido interface {
 	Titulo() string
 	DuracionMinutos() int
 	Resumen() string
+	Generos() []string
 }
 
 // --- Pelicula -------------------------------------------------------------
@@ -22,6 +23,7 @@ type Pelicula struct {
 	director      string
 	duracionMin   int
 	clasificacion string
+	generos       []string
 }
 
 // NewPelicula es el constructor de Pelicula. Valida los datos antes de
@@ -46,6 +48,12 @@ func (p *Pelicula) Titulo() string        { return p.titulo }
 func (p *Pelicula) Director() string      { return p.director }
 func (p *Pelicula) DuracionMinutos() int  { return p.duracionMin }
 func (p *Pelicula) Clasificacion() string { return p.clasificacion }
+func (p *Pelicula) Generos() []string     { return p.generos }
+
+// SetGeneros asigna la lista de géneros asociados a la película.
+func (p *Pelicula) SetGeneros(generos ...string) {
+	p.generos = generos
+}
 
 // --- Setters con validación ---
 
@@ -87,6 +95,7 @@ type Serie struct {
 	titulo     string
 	temporadas int
 	episodios  []Episodio
+	generos    []string
 }
 
 // NewSerie es el constructor de Serie.
@@ -103,6 +112,12 @@ func NewSerie(titulo string, temporadas int) (*Serie, error) {
 func (s *Serie) Titulo() string        { return s.titulo }
 func (s *Serie) Temporadas() int       { return s.temporadas }
 func (s *Serie) Episodios() []Episodio { return s.episodios }
+func (s *Serie) Generos() []string     { return s.generos }
+
+// SetGeneros asigna la lista de géneros asociados a la serie.
+func (s *Serie) SetGeneros(generos ...string) {
+	s.generos = generos
+}
 
 // AgregarEpisodio agrega un episodio a la serie, validando que la
 // temporada indicada exista dentro del rango declarado. Es una de las
